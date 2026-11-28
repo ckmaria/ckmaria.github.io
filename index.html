@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maria Chiker - Full Stack Web Developer Portfolio">
+  <title>Maria Chiker | Full Stack Web Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: #111a2d;
+      --surface2: #17243b;
+      --blue: #48aaff;
+      --cyan: #53e0ed;
+      --white: #f5f8ff;
+      --muted: #9baac1;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,26,.88);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font: 700 25px 'Space Grotesk', sans-serif;
+      color: var(--white);
+    }
+
+    .logo span { color: var(--blue); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .hero {
+      min-height: 690px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: rgba(40,130,255,.13);
+      filter: blur(100px);
+      right: -100px;
+      top: 70px;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 760px;
+      padding: 90px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(72,170,255,.35);
+      background: rgba(72,170,255,.08);
+      color: var(--cyan);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font: 700 clamp(42px, 7vw, 76px)/1.12 'Space Grotesk', sans-serif;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 9px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #2788f5, #36bce9);
+      color: #06101e;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    section { padding: 95px 0; }
+
+    .section-heading {
+      margin-bottom: 45px;
+    }
+
+    .section-heading small {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      font: 700 38px 'Space Grotesk', sans-serif;
+      margin-top: 8px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      align-items: stretch;
+    }
+
+    .about-text, .about-card, .project-card, .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .about-text { padding: 32px; }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .about-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(145deg, #142c4b, #111a2d);
+    }
+
+    .about-card h3 {
+      font: 700 25px 'Space Grotesk', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    .about-card p { color: var(--muted); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .skill-card {
+      padding: 24px 15px;
+      text-align: center;
+      transition: .3s;
+    }
+
+    .skill-card:hover, .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(72,170,255,.5);
+    }
+
+    .skill-icon {
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .skill-card h3 { font-size: 15px; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      padding: 28px;
+      transition: .3s;
+    }
+
+    .project-number {
+      color: var(--cyan);
+      font: 700 14px 'Space Grotesk', sans-serif;
+    }
+
+    .project-card h3 {
+      font: 700 21px 'Space Grotesk', sans-serif;
+      margin: 18px 0 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .project-tech span {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: rgba(72,170,255,.12);
+      color: var(--cyan);
+    }
+
+    .languages {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .language {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 25px;
+      border-radius: 10px;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, #142e50, #101a2d);
+      border: 1px solid var(--border);
+      padding: 45px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font: 700 36px 'Space Grotesk', sans-serif;
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
+
+    footer {
+      padding: 25px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media(max-width: 800px) {
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 12px; font-size: 12px; }
+      .hero { min-height: 570px; }
+    }
+
+    @media(max-width: 480px) {
+      nav { flex-direction: column; padding: 15px 0; }
+      .nav-links { flex-wrap: wrap; justify-content: center; }
+      h1 { letter-spacing: -1.5px; }
+      section { padding: 65px 0; }
+      .contact-box { padding: 28px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="container">
+      <a href="#" class="logo">Maria<span>.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <span class="tag">Full Stack Web Developer · Morocco</span>
+
+        <h1>Hi, I'm <span>Maria Chiker.</span></h1>
+
+        <h2>Building modern digital experiences.</h2>
+
+        <p>
+          I am a passionate Full Stack Web Developer.
+          I create modern, responsive and user-friendly websites
+          using WordPress, Laravel, React and modern web technologies.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">Explore My Work</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <small>Get to know me</small>
+          <h2>About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I am a Web Developer who enjoys creating modern
+              and responsive websites.
+            </p>
+            <p>
+              I work with WordPress, Laravel, React, HTML and CSS
+              to build digital experiences adapted to users' needs.
+            </p>
+            <p>
+              I am serious, motivated and attentive to my clients'
+              requirements. I always aim to learn and improve my skills.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <h3>My Goal</h3>
+            <p>
+              To transform ideas into functional, attractive
+              and accessible web experiences.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <small>What I work with</small>
+          <h2>My Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card"><div class="skill-icon">🌐</div><h3>HTML5</h3></div>
+          <div class="skill-card"><div class="skill-icon">🎨</div><h3>CSS3</h3></div>
+          <div class="skill-card"><div class="skill-icon">⚡</div><h3>JavaScript</h3></div>
+          <div class="skill-card"><div class="skill-icon">⚛️</div><h3>React</h3></div>
+          <div class="skill-card"><div class="skill-icon">🐘</div><h3>PHP</h3></div>
+          <div class="skill-card"><div class="skill-icon">🔷</div><h3>Laravel</h3></div>
+          <div class="skill-card"><div class="skill-icon">📝</div><h3>WordPress</h3></div>
+          <div class="skill-card"><div class="skill-icon">🗄️</div><h3>MySQL</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <small>Some of my work</small>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card">
+            <span class="project-number">PROJECT 01</span>
+            <h3>Restaurant Website</h3>
+            <p>
+              A restaurant website project built with WordPress,
+              focused on presenting restaurant information and its menu.
+            </p>
+            <div class="project-tech">
+              <span>WordPress</span>
+              <span>Web Design</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">PROJECT 02</span>
+            <h3>E-commerce Website</h3>
+            <p>
+              An e-commerce website project designed to present
+              products and provide an online shopping experience.
+            </p>
+            <div class="project-tech">
+              <span>Web Development</span>
+              <span>E-commerce</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <span class="project-number">PROJECT 03</span>
+            <h3>React Project</h3>
+            <p>
+              A personal React development project demonstrating
+              my interest in building interactive web interfaces.
+            </p>
+            <div class="project-tech">
+              <span>React</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="container">
+        <div class="section-heading">
+          <small>Communication</small>
+          <h2>Languages</h2>
+        </div>
+
+        <div class="languages">
+          <div class="language">Arabic</div>
+          <div class="language">French</div>
+          <div class="language">English</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2>Let's Work Together!</h2>
+          <p>
+            Have a project or an idea? Feel free to contact me.
+            I would be happy to discuss it with you.
+          </p>
+          <a href="mailto:ck.maria06@gmail.com" class="btn btn-primary">
+            Send Me an Email
+          </a>
+          <p style="margin-top:22px;margin-bottom:0;">
+            ck.maria06@gmail.com
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Maria Chiker. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
